@@ -60,6 +60,8 @@ export const entry = z.object({
     end_at: text,
     timezone: text,
     location_type: text,
+    // public, or members-only: only the host calendar's members may register
+    visibility: text,
     cover_url: text,
     geo_address_info: z
       .object({
@@ -188,6 +190,7 @@ export const eventOut = z.object({
   endUtc: z.string().nullable(),
   timezone: z.string().nullable(),
   locationType: z.string().nullable(),
+  visibility: z.string().nullable(),
   venue: z
     .object({
       name: z.string().nullable(),
@@ -251,6 +254,7 @@ export function eventOf(x: Entry): Event {
     endUtc,
     timezone: e.timezone ?? null,
     locationType: e.location_type ?? null,
+    visibility: e.visibility ?? null,
     venue:
       g || e.coordinate
         ? {
@@ -271,7 +275,8 @@ export function eventOf(x: Entry): Event {
     featuredGuests: (x.featured_guests ?? []).map(personOf),
     isFree: t?.is_free ?? null,
     priceMin: t?.is_free ? 0 : min,
-    priceMax: t?.is_free ? 0 : (units(t?.max_price?.cents) ?? min),
+    // a free event can sell dearer tickets beside its free one
+    priceMax: units(t?.max_price?.cents) ?? (t?.is_free ? 0 : min),
     currency: (t?.price?.currency ?? t?.max_price?.currency)?.toUpperCase() ?? null,
     spotsRemaining: t?.spots_remaining ?? null,
     nearCapacity: t?.is_near_capacity ?? null,

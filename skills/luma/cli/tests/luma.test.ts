@@ -62,6 +62,8 @@ describe("eventOf", () => {
     const paid = eventOf(entry({}, { ticket_info: { is_free: false, price: { cents: 2500, currency: "eur" }, max_price: { cents: 3500, currency: "eur" } } }));
     expect(paid).toMatchObject({ priceMin: 25, priceMax: 35, currency: "EUR", isFree: false, start: "2027-01-03T18:00:00", url: "https://luma.com/abc123" });
     expect(eventOf(entry({}, { ticket_info: { is_free: true, price: null } }))).toMatchObject({ priceMin: 0, priceMax: 0, currency: null });
+    expect(eventOf(entry({}, { ticket_info: { is_free: true, price: null, max_price: { cents: 30000, currency: "dkk" } } }))).toMatchObject({ priceMin: 0, priceMax: 300, currency: "DKK", isFree: true });
+    expect(eventOf(entry({ visibility: "members-only" }, {})).visibility).toBe("members-only");
     const h = eventOf(entry({}, { hosts: [{ username: "jo", name: "Jo", youtube_handle: "", website: null }] })).hosts[0]!;
     expect(h).toMatchObject({ username: "jo", profileUrl: "https://luma.com/user/jo", youtube: null });
   });
