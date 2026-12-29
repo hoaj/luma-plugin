@@ -2,7 +2,7 @@
 name: luma
 description: "Use when the user asks for public events on Luma (luma.com, lu.ma): events in one of Luma's cities or near a point, in a category (tech, AI, arts, food, crypto, wellness…) or by search words, between dates; one event with its price, ticket types, hosts, featured guests and registration questions; or a host calendar's events (upcoming or past) and profile. Read only."
 ---
-<!-- version: 0.1.2 -->
+<!-- version: 0.2.0 -->
 
 # luma
 
