@@ -45,9 +45,16 @@ export const calendar = z.object({
 const money = z.object({ cents: z.number().nullish(), currency: text });
 
 export const entry = z.object({
+  // a calendar's item (calev-…); a list of Luma's own events gives the event's id here too
+  api_id: text,
+  // "external": an event a host calendar links to on another site, with no Luma id, page or tickets
+  platform: text,
   event: z.object({
-    api_id: z.string().min(1),
+    api_id: text,
     url: z.string().min(1),
+    // an external event's host, as text, and its length (ISO 8601, P0Y0M0DT3H0M0S) where Luma has no end time
+    host: text,
+    duration_interval: text,
     name: z.string(),
     start_at: z.string().min(1),
     end_at: text,
@@ -171,7 +178,8 @@ const units = (cents: number | null | undefined) => (typeof cents === "number" ?
 
 export const eventOut = z.object({
   id: z.string().min(1),
-  slug: z.string().min(1),
+  slug: z.string().nullable(),
+  external: z.boolean(),
   url: z.string().min(1),
   name: z.string(),
   start: z.string().min(1),
@@ -212,20 +220,35 @@ export const eventOut = z.object({
 });
 export type Event = z.infer<typeof eventOut>;
 
+/** The end of an event that gives a start and a length (P0Y0M0DT3H0M0S), as UTC ISO; null when it gives neither. */
+export function endFrom(startUtc: string, duration: string | null | undefined): string | null {
+  const m = duration?.match(/^P(?:\d+Y)?(?:\d+M)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?$/);
+  const start = new Date(startUtc).getTime();
+  if (!m || Number.isNaN(start)) return null;
+  const [d, h, min, sec] = m.slice(1).map((v) => Number(v ?? 0));
+  const ms = (((d! * 24 + h!) * 60 + min!) * 60 + sec!) * 1000;
+  return ms > 0 ? new Date(start + ms).toISOString() : null;
+}
+
 export function eventOf(x: Entry): Event {
   const e = x.event;
   const g = e.geo_address_info;
   const t = x.ticket_info;
   const min = units(t?.price?.cents);
+  const external = x.platform === "external" || !e.api_id;
+  const endUtc = e.end_at ?? endFrom(e.start_at, e.duration_interval);
+  const hosts = (x.hosts ?? []).map(personOf);
+  if (!hosts.length && handle(e.host)) hosts.push({ ...personOf({}), name: handle(e.host) });
   return {
-    id: e.api_id,
-    slug: e.url,
-    url: `https://luma.com/${e.url}`,
+    id: e.api_id ?? x.api_id ?? e.url,
+    slug: external ? null : e.url,
+    external,
+    url: /^https?:\/\//.test(e.url) ? e.url : `https://luma.com/${e.url}`,
     name: e.name,
     start: localTime(e.start_at, e.timezone),
-    end: e.end_at ? localTime(e.end_at, e.timezone) : null,
+    end: endUtc ? localTime(endUtc, e.timezone) : null,
     startUtc: e.start_at,
-    endUtc: e.end_at ?? null,
+    endUtc,
     timezone: e.timezone ?? null,
     locationType: e.location_type ?? null,
     venue:
@@ -244,7 +267,7 @@ export function eventOf(x: Entry): Event {
           }
         : null,
     calendar: x.calendar ? calendarOf(x.calendar) : null,
-    hosts: (x.hosts ?? []).map(personOf),
+    hosts,
     featuredGuests: (x.featured_guests ?? []).map(personOf),
     isFree: t?.is_free ?? null,
     priceMin: t?.is_free ? 0 : min,
@@ -287,7 +310,8 @@ export function plainText(doc: unknown): string | null {
     else lines.push(inline(o));
   };
   block(doc);
-  const out = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  // Luma's editor leaves zero-width spaces and joiners at the start of lines
+  const out = lines.join("\n").replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, "").replace(/\n{3,}/g, "\n\n").trim();
   return out === "" ? null : out;
 }
 
