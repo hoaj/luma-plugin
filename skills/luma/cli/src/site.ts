@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "luma",
   skill: "luma",
   repo: "hoaj/luma-plugin",
-  version: "0.1.1",
+  version: "0.1.2",
   generatedWith: "0.35.7",
   origin: "https://api.luma.com",
   graphqlPath: "/graphql",
