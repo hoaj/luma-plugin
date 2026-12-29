@@ -1,0 +1,1344 @@
+{
+  "operation": "GET /discover/get-paginated-events",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "api.luma.com",
+  "method": "GET",
+  "path": "/discover/get-paginated-events",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "accept-language": null,
+      "cookie": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-luma-client-type": null,
+      "x-luma-client-version": null,
+      "x-luma-timezone": null,
+      "x-luma-web-url": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "discover_place_api_id": {
+          "type": "string"
+        },
+        "pagination_limit": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-credentials": null,
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "alt-svc": null,
+        "cf-cache-status": null,
+        "cf-ray": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "priority": null,
+        "server": null,
+        "server-timing": null,
+        "strict-transport-security": null,
+        "vary": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "api_id": {
+                    "type": "string"
+                  },
+                  "event": {
+                    "type": "object",
+                    "fields": {
+                      "api_id": {
+                        "type": "string"
+                      },
+                      "calendar_api_id": {
+                        "type": "string"
+                      },
+                      "cover_url": {
+                        "type": "string"
+                      },
+                      "end_at": {
+                        "type": "string",
+                        "format": "datetime"
+                      },
+                      "event_type": {
+                        "type": "string"
+                      },
+                      "hide_rsvp": {
+                        "type": "boolean"
+                      },
+                      "location_type": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "one_to_one": {
+                        "type": "boolean"
+                      },
+                      "recurrence_id": {
+                        "type": "null"
+                      },
+                      "show_guest_list": {
+                        "type": "boolean"
+                      },
+                      "social_image_url": {
+                        "type": "string"
+                      },
+                      "start_at": {
+                        "type": "string",
+                        "format": "datetime"
+                      },
+                      "timezone": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "user_api_id": {
+                        "type": "string"
+                      },
+                      "visibility": {
+                        "type": "string"
+                      },
+                      "virtual_info": {
+                        "type": "object",
+                        "fields": {
+                          "has_access": {
+                            "type": "boolean"
+                          }
+                        }
+                      },
+                      "geo_address_info": {
+                        "type": "object",
+                        "fields": {
+                          "city": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "region": {
+                            "type": "string"
+                          },
+                          "address": {
+                            "type": "string"
+                          },
+                          "country": {
+                            "type": "string"
+                          },
+                          "place_id": {
+                            "type": "string"
+                          },
+                          "localized": {
+                            "type": "object",
+                            "fields": {
+                              "de": {
+                                "type": "object",
+                                "fields": {
+                                  "city": {
+                                    "type": "string"
+                                  },
+                                  "region": {
+                                    "type": "string"
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  },
+                                  "country": {
+                                    "type": "string"
+                                  },
+                                  "city_state": {
+                                    "type": "string"
+                                  },
+                                  "sublocality": {
+                                    "type": "union",
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "full_address": {
+                                    "type": "string"
+                                  },
+                                  "region_short": {
+                                    "type": "string"
+                                  },
+                                  "short_address": {
+                                    "type": "string"
+                                  }
+                                },
+                                "optional": [
+                                  "region_short"
+                                ]
+                              },
+                              "en-GB": {
+                                "type": "object",
+                                "fields": {
+                                  "city": {
+                                    "type": "string"
+                                  },
+                                  "region": {
+                                    "type": "string"
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  },
+                                  "country": {
+                                    "type": "string"
+                                  },
+                                  "city_state": {
+                                    "type": "string"
+                                  },
+                                  "sublocality": {
+                                    "type": "union",
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "full_address": {
+                                    "type": "string"
+                                  },
+                                  "region_short": {
+                                    "type": "string"
+                                  },
+                                  "short_address": {
+                                    "type": "string"
+                                  }
+                                },
+                                "optional": [
+                                  "region_short"
+                                ]
+                              },
+                              "en": {
+                                "type": "object",
+                                "fields": {
+                                  "full_address": {
+                                    "type": "string"
+                                  },
+                                  "short_address": {
+                                    "type": "string"
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  },
+                                  "sublocality": {
+                                    "type": "union",
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "city": {
+                                    "type": "string"
+                                  },
+                                  "region": {
+                                    "type": "string"
+                                  },
+                                  "country": {
+                                    "type": "string"
+                                  },
+                                  "city_state": {
+                                    "type": "string"
+                                  },
+                                  "region_short": {
+                                    "type": "string"
+                                  }
+                                },
+                                "optional": [
+                                  "region_short"
+                                ]
+                              },
+                              "es": {
+                                "type": "object",
+                                "fields": {
+                                  "city": {
+                                    "type": "string"
+                                  },
+                                  "region": {
+                                    "type": "string"
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  },
+                                  "country": {
+                                    "type": "string"
+                                  },
+                                  "city_state": {
+                                    "type": "string"
+                                  },
+                                  "sublocality": {
+                                    "type": "string"
+                                  },
+                                  "full_address": {
+                                    "type": "string"
+                                  },
+                                  "region_short": {
+                                    "type": "string"
+                                  },
+                                  "short_address": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "optional": [
+                              "en",
+                              "en-GB",
+                              "es"
+                            ]
+                          },
+                          "city_state": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "union",
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "sublocality": {
+                            "type": "union",
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "country_code": {
+                            "type": "string"
+                          },
+                          "full_address": {
+                            "type": "string"
+                          },
+                          "region_short": {
+                            "type": "string"
+                          },
+                          "short_address": {
+                            "type": "string"
+                          },
+                          "place_coordinate": {
+                            "type": "object",
+                            "fields": {
+                              "latitude": {
+                                "type": "number"
+                              },
+                              "longitude": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "apple_maps_place_id": {
+                            "type": "union",
+                            "anyOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "mode": {
+                            "type": "string"
+                          }
+                        },
+                        "optional": [
+                          "address",
+                          "apple_maps_place_id",
+                          "description",
+                          "full_address",
+                          "localized",
+                          "place_coordinate",
+                          "place_id",
+                          "region_short",
+                          "short_address",
+                          "type"
+                        ]
+                      },
+                      "geo_address_visibility": {
+                        "type": "string"
+                      },
+                      "coordinate": {
+                        "type": "object",
+                        "fields": {
+                          "longitude": {
+                            "type": "number"
+                          },
+                          "latitude": {
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "waitlist_enabled": {
+                        "type": "boolean"
+                      },
+                      "waitlist_status": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "cover_image": {
+                    "type": "object",
+                    "fields": {
+                      "colors": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "palette": {
+                        "type": "object",
+                        "fields": {
+                          "neutral": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "fields": {
+                                "color": {
+                                  "type": "string"
+                                },
+                                "percentage": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          },
+                          "vibrant": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "fields": {
+                                "color": {
+                                  "type": "string"
+                                },
+                                "percentage": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "calendar": {
+                    "type": "object",
+                    "fields": {
+                      "access_level": {
+                        "type": "string"
+                      },
+                      "api_id": {
+                        "type": "string"
+                      },
+                      "avatar_url": {
+                        "type": "string"
+                      },
+                      "coordinate": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "fields": {
+                              "longitude": {
+                                "type": "number"
+                              },
+                              "latitude": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "cover_image_url": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "description_short": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "end_date": {
+                        "type": "null"
+                      },
+                      "event_submission_restriction": {
+                        "type": "string"
+                      },
+                      "google_measurement_id": {
+                        "type": "null"
+                      },
+                      "instagram_handle": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "is_blocked": {
+                        "type": "boolean"
+                      },
+                      "is_verified": {
+                        "type": "boolean"
+                      },
+                      "launch_status": {
+                        "type": "string"
+                      },
+                      "linkedin_handle": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "location": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "fields": {
+                              "city": {
+                                "type": "string"
+                              },
+                              "region": {
+                                "type": "union",
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "country": {
+                                "type": "string"
+                              },
+                              "place_id": {
+                                "type": "string"
+                              },
+                              "timezone": {
+                                "type": "string"
+                              },
+                              "localized": {
+                                "type": "object",
+                                "fields": {
+                                  "de": {
+                                    "type": "object",
+                                    "fields": {
+                                      "city": {
+                                        "type": "string"
+                                      },
+                                      "region": {
+                                        "type": "null"
+                                      },
+                                      "country": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "country_code": {
+                                "type": "string"
+                              }
+                            },
+                            "optional": [
+                              "localized"
+                            ]
+                          }
+                        ]
+                      },
+                      "luma_plan": {
+                        "type": "string"
+                      },
+                      "luma_plus_active": {
+                        "type": "boolean"
+                      },
+                      "meta_pixel_id": {
+                        "type": "null"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "personal_user_api_id": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "refund_policy": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "fields": {
+                              "type": {
+                                "type": "string"
+                              },
+                              "content": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "fields": {
+                                    "type": {
+                                      "type": "string"
+                                    },
+                                    "content": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "fields": {
+                                          "text": {
+                                            "type": "string"
+                                          },
+                                          "type": {
+                                            "type": "string"
+                                          },
+                                          "marks": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "fields": {
+                                                "type": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "optional": [
+                                          "marks"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "slug": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "social_image_url": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "start_date": {
+                        "type": "null"
+                      },
+                      "stripe_account_id": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "tax_config": {
+                        "type": "null"
+                      },
+                      "tiktok_handle": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "tint_color": {
+                        "type": "string"
+                      },
+                      "track_meta_ads_from_luma": {
+                        "type": "boolean"
+                      },
+                      "twitter_handle": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "website": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "youtube_handle": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "is_personal": {
+                        "type": "boolean"
+                      },
+                      "personal_user": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "fields": {
+                              "api_id": {
+                                "type": "string"
+                              },
+                              "avatar_url": {
+                                "type": "string"
+                              },
+                              "bio_short": {
+                                "type": "union",
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "first_name": {
+                                "type": "union",
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "last_name": {
+                                "type": "union",
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "instagram_handle": {
+                                "type": "union",
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "is_verified": {
+                                "type": "boolean"
+                              },
+                              "linkedin_handle": {
+                                "type": "union",
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "tiktok_handle": {
+                                "type": "union",
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "timezone": {
+                                "type": "string"
+                              },
+                              "twitter_handle": {
+                                "type": "union",
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "username": {
+                                "type": "union",
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "website": {
+                                "type": "union",
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "youtube_handle": {
+                                "type": "union",
+                                "anyOf": [
+                                  {
+                                    "type": "null"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "timezone": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "start_at": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "hosts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "fields": {
+                        "api_id": {
+                          "type": "string"
+                        },
+                        "avatar_url": {
+                          "type": "string"
+                        },
+                        "bio_short": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "first_name": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "last_name": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "instagram_handle": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "is_verified": {
+                          "type": "boolean"
+                        },
+                        "linkedin_handle": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "tiktok_handle": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "timezone": {
+                          "type": "string"
+                        },
+                        "twitter_handle": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "username": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "website": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "youtube_handle": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "guest_count": {
+                    "type": "number"
+                  },
+                  "ticket_count": {
+                    "type": "number"
+                  },
+                  "ticket_info": {
+                    "type": "object",
+                    "fields": {
+                      "price": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "fields": {
+                              "cents": {
+                                "type": "number"
+                              },
+                              "currency": {
+                                "type": "string"
+                              },
+                              "is_flexible": {
+                                "type": "boolean"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "is_free": {
+                        "type": "boolean"
+                      },
+                      "max_price": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "fields": {
+                              "cents": {
+                                "type": "number"
+                              },
+                              "currency": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "spots_remaining": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "is_near_capacity": {
+                        "type": "boolean"
+                      },
+                      "require_approval": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "registration_availability": {
+                    "type": "string"
+                  },
+                  "featured_guests": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "fields": {
+                        "api_id": {
+                          "type": "string"
+                        },
+                        "avatar_url": {
+                          "type": "string"
+                        },
+                        "bio_short": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "first_name": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "last_name": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "instagram_handle": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "is_verified": {
+                          "type": "boolean"
+                        },
+                        "linkedin_handle": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "tiktok_handle": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "timezone": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "twitter_handle": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "username": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "website": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "youtube_handle": {
+                          "type": "union",
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "manager_info": {
+                    "type": "null"
+                  },
+                  "guest_info": {
+                    "type": "null"
+                  },
+                  "host_info": {
+                    "type": "null"
+                  },
+                  "is_bookmarked": {
+                    "type": "boolean"
+                  },
+                  "can_bookmark": {
+                    "type": "boolean"
+                  },
+                  "waitlist_active": {
+                    "type": "boolean"
+                  },
+                  "featured_city": {
+                    "type": "object",
+                    "fields": {
+                      "api_id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "slug": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "has_more": {
+              "type": "boolean"
+            },
+            "next_cursor": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

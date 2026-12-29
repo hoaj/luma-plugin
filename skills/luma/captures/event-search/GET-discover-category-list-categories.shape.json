@@ -1,0 +1,146 @@
+{
+  "operation": "GET /discover/category/list-categories",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "api.luma.com",
+  "method": "GET",
+  "path": "/discover/category/list-categories",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "accept-language": null,
+      "cookie": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-luma-client-type": null,
+      "x-luma-client-version": null,
+      "x-luma-timezone": null,
+      "x-luma-web-url": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "pagination_limit": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-credentials": null,
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "alt-svc": null,
+        "cf-cache-status": null,
+        "cf-ray": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "priority": null,
+        "server": null,
+        "server-timing": null,
+        "strict-transport-security": null,
+        "vary": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "api_id": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "object",
+                    "fields": {
+                      "api_id": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "event_count": {
+                        "type": "number"
+                      },
+                      "hero_image_desktop_dark_url": {
+                        "type": "string"
+                      },
+                      "hero_image_desktop_url": {
+                        "type": "string"
+                      },
+                      "hero_image_mobile_url": {
+                        "type": "string"
+                      },
+                      "icon_url": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "page_title": {
+                        "type": "string"
+                      },
+                      "simple_icon_url": {
+                        "type": "string"
+                      },
+                      "slug": {
+                        "type": "string"
+                      },
+                      "social_image_url": {
+                        "type": "string"
+                      },
+                      "subscriber_count": {
+                        "type": "number"
+                      },
+                      "tint_color": {
+                        "type": "string"
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "datetime"
+                      }
+                    }
+                  },
+                  "event_count": {
+                    "type": "number"
+                  },
+                  "num_upcoming_events": {
+                    "type": "number"
+                  },
+                  "subscriber_count": {
+                    "type": "number"
+                  },
+                  "is_subscriber": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "has_more": {
+              "type": "boolean"
+            },
+            "next_cursor": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

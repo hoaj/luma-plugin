@@ -1,0 +1,73 @@
+{
+  "task": "event-show",
+  "startPath": "/:id",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /discover/get-calendars",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.luma.com",
+      "path": "/discover/get-calendars",
+      "file": "GET-discover-get-calendars.shape.json",
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /discover/get-paginated-events",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.luma.com",
+      "path": "/discover/get-paginated-events",
+      "file": "GET-discover-get-paginated-events.shape.json",
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "POST /insights/events",
+      "kind": "rest",
+      "effect": "write",
+      "method": "POST",
+      "host": "api.luma.com",
+      "path": "/insights/events",
+      "file": "POST-insights-events.shape.json",
+      "seen": 6,
+      "aborted": 6
+    },
+    {
+      "operation": "GET /discover/get-place",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.luma.com",
+      "path": "/discover/get-place",
+      "file": "GET-discover-get-place.shape.json",
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /discover/place/get-points-for-mini-map",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.luma.com",
+      "path": "/discover/place/get-points-for-mini-map",
+      "file": "GET-discover-place-get-points-for-mini-map.shape.json",
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /event/get",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.luma.com",
+      "path": "/event/get",
+      "file": "GET-event-get.shape.json",
+      "seen": 2,
+      "aborted": 0
+    }
+  ]
+}

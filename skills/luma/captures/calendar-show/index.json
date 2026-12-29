@@ -1,0 +1,51 @@
+{
+  "task": "calendar-show",
+  "startPath": "/:id",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /discover/get-paginated-events",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.luma.com",
+      "path": "/discover/get-paginated-events",
+      "file": "GET-discover-get-paginated-events.shape.json",
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "POST /insights/events",
+      "kind": "rest",
+      "effect": "write",
+      "method": "POST",
+      "host": "api.luma.com",
+      "path": "/insights/events",
+      "file": "POST-insights-events.shape.json",
+      "seen": 4,
+      "aborted": 4
+    },
+    {
+      "operation": "GET /discover/category/get-page",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.luma.com",
+      "path": "/discover/category/get-page",
+      "file": "GET-discover-category-get-page.shape.json",
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /url",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.luma.com",
+      "path": "/url",
+      "file": "GET-url.shape.json",
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}

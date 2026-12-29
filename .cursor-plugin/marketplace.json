@@ -1,0 +1,16 @@
+{
+  "name": "luma",
+  "owner": {
+    "name": "hoaj"
+  },
+  "metadata": {
+    "description": "Find and read public Luma events: by city or near a point, by category or keyword, one event, a host calendar."
+  },
+  "plugins": [
+    {
+      "name": "luma",
+      "source": "./",
+      "description": "Find and read public Luma events: by city or near a point, by category or keyword, one event, a host calendar."
+    }
+  ]
+}

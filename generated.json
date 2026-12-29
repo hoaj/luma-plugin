@@ -1,0 +1,9 @@
+{
+  "generatedWith": "0.35.7",
+  "maintainer": "hoaj",
+  "pluginDir": ".",
+  "tagPrefix": "v",
+  "skills": {
+    "luma": "0.35.7"
+  }
+}

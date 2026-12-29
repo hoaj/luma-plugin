@@ -1,0 +1,103 @@
+{
+  "operation": "POST /insights/events",
+  "kind": "rest",
+  "effect": "write",
+  "resourceType": "fetch",
+  "host": "api.luma.com",
+  "method": "POST",
+  "path": "/insights/events",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "accept-language": null,
+      "content-type": "application/json",
+      "cookie": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-luma-client-type": null,
+      "x-luma-client-version": null,
+      "x-luma-timezone": null,
+      "x-luma-web-url": null
+    },
+    "body": {
+      "kind": "json",
+      "shape": {
+        "type": "object",
+        "fields": {
+          "sent_at": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "fields": {
+                "url": {
+                  "type": "string"
+                },
+                "previous_path": {
+                  "type": "null"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "properties": {
+                  "type": "object",
+                  "fields": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "page_title": {
+                      "type": "string"
+                    },
+                    "opened_from": {
+                      "type": "union",
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "fields": {
+                            "source": {
+                              "type": "string"
+                            },
+                            "discover_place_api_id": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "optional": [
+                    "page_title",
+                    "path"
+                  ]
+                },
+                "sent_at": {
+                  "type": "string",
+                  "format": "datetime"
+                },
+                "event_api_id": {
+                  "type": "string"
+                }
+              },
+              "optional": [
+                "event_api_id"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "responses": [],
+  "seen": 6,
+  "aborted": 6
+}

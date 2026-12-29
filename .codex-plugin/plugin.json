@@ -1,0 +1,14 @@
+{
+  "name": "luma",
+  "description": "Find and read public Luma events: by city or near a point, by category or keyword, one event, a host calendar.",
+  "version": "0.1.0",
+  "author": {
+    "name": "hoaj"
+  },
+  "homepage": "https://github.com/hoaj/luma-plugin",
+  "repository": "https://github.com/hoaj/luma-plugin",
+  "keywords": [
+    "luma"
+  ],
+  "skills": "./skills/"
+}

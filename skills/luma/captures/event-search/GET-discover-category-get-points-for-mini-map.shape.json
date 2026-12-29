@@ -1,0 +1,94 @@
+{
+  "operation": "GET /discover/category/get-points-for-mini-map",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "api.luma.com",
+  "method": "GET",
+  "path": "/discover/category/get-points-for-mini-map",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "accept-language": null,
+      "cookie": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-luma-client-type": null,
+      "x-luma-client-version": null,
+      "x-luma-timezone": null,
+      "x-luma-web-url": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "discover_category_api_id": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "string"
+        },
+        "longitude": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-credentials": null,
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "alt-svc": null,
+        "cf-cache-status": null,
+        "cf-ray": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "priority": null,
+        "server": null,
+        "server-timing": null,
+        "strict-transport-security": null,
+        "vary": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "api_id": {
+                    "type": "string"
+                  },
+                  "coordinate": {
+                    "type": "object",
+                    "fields": {
+                      "longitude": {
+                        "type": "number"
+                      },
+                      "latitude": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

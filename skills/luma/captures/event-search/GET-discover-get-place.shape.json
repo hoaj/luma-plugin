@@ -1,0 +1,143 @@
+{
+  "operation": "GET /discover/get-place",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "api.luma.com",
+  "method": "GET",
+  "path": "/discover/get-place",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "accept-language": null,
+      "cookie": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-luma-client-type": null,
+      "x-luma-client-version": null,
+      "x-luma-timezone": null,
+      "x-luma-web-url": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "discover_place_api_id": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-credentials": null,
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "alt-svc": null,
+        "cf-cache-status": null,
+        "cf-ray": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "server": null,
+        "strict-transport-security": null,
+        "vary": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "is_subscriber": {
+              "type": "boolean"
+            },
+            "place": {
+              "type": "object",
+              "fields": {
+                "api_id": {
+                  "type": "string"
+                },
+                "coordinate": {
+                  "type": "object",
+                  "fields": {
+                    "longitude": {
+                      "type": "number"
+                    },
+                    "latitude": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "description": {
+                  "type": "string"
+                },
+                "event_count": {
+                  "type": "number"
+                },
+                "featured_event_api_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "geo_continent": {
+                  "type": "string"
+                },
+                "hero_image_desktop_url": {
+                  "type": "string"
+                },
+                "hero_image_mobile_url": {
+                  "type": "string"
+                },
+                "hero_image_square_url": {
+                  "type": "string"
+                },
+                "icon_url": {
+                  "type": "string"
+                },
+                "is_launched": {
+                  "type": "boolean"
+                },
+                "locales": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "name": {
+                  "type": "string"
+                },
+                "publication_name": {
+                  "type": "string"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "social_image_url": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "tint_color": {
+                  "type": "string"
+                },
+                "geo_continent_name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

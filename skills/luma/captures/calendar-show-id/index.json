@@ -1,0 +1,40 @@
+{
+  "task": "calendar-show-id",
+  "startPath": "/embed/calendar/:id/events",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /calendar/get",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.luma.com",
+      "path": "/calendar/get",
+      "file": "GET-calendar-get.shape.json",
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /calendar/get-items",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.luma.com",
+      "path": "/calendar/get-items",
+      "file": "GET-calendar-get-items.shape.json",
+      "seen": 2,
+      "aborted": 0
+    },
+    {
+      "operation": "POST /insights/events",
+      "kind": "rest",
+      "effect": "write",
+      "method": "POST",
+      "host": "api.luma.com",
+      "path": "/insights/events",
+      "file": "POST-insights-events.shape.json",
+      "seen": 2,
+      "aborted": 2
+    }
+  ]
+}
