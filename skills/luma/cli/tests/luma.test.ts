@@ -2,7 +2,7 @@
 import { describe, expect, test } from "bun:test";
 import type { CommandCtx } from "../src/runtime/command";
 import { Failure } from "../src/runtime/envelope";
-import { eventOf, localTime, plainText, slugOf, type Entry } from "../src/lib/luma";
+import { endFrom, eventOf, localTime, page as listPage, plainText, slugOf, type Entry } from "../src/lib/luma";
 import eventSearch from "../src/commands/event-search";
 import eventShow from "../src/commands/event-show";
 import calendarEvents from "../src/commands/calendar-events";
@@ -53,6 +53,7 @@ describe("helpers", () => {
     const doc = { type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "Hi " }, { type: "text", text: "all" }] }, { type: "bullet_list", content: [{ type: "list_item", content: [{ type: "paragraph", content: [{ type: "text", text: "one" }] }] }] }] };
     expect(plainText(doc)).toBe("Hi all\n- one");
     expect(plainText({ type: "doc", content: [] })).toBeNull();
+    expect(plainText({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "\u200bJoin us" }] }] })).toBe("Join us");
   });
 });
 
@@ -63,6 +64,15 @@ describe("eventOf", () => {
     expect(eventOf(entry({}, { ticket_info: { is_free: true, price: null } }))).toMatchObject({ priceMin: 0, priceMax: 0, currency: null });
     const h = eventOf(entry({}, { hosts: [{ username: "jo", name: "Jo", youtube_handle: "", website: null }] })).hosts[0]!;
     expect(h).toMatchObject({ username: "jo", profileUrl: "https://luma.com/user/jo", youtube: null });
+  });
+  test("an event a calendar links to on another site: no Luma id, its own link, end from its length, host as a name", () => {
+    const raw = { api_id: "calev-9", platform: "external", event: { name: "Gala", url: "https://www.example.com/events/gala?utm_source=x", start_at: "2026-03-06T02:00:00.000Z", timezone: "America/Los_Angeles", host: "Example ", duration_interval: "P0Y0M0DT3H0M0S", coordinate: null, geo_address_info: { address: "Revealed to RSVPs" } } };
+    expect(listPage.safeParse({ entries: [raw], has_more: false }).success).toBe(true);
+    const e = eventOf(raw as Entry);
+    expect(e).toMatchObject({ id: "calev-9", slug: null, external: true, url: "https://www.example.com/events/gala?utm_source=x", endUtc: "2026-03-06T05:00:00.000Z", end: "2026-03-05T21:00:00" });
+    expect(e.hosts.map((h) => h.name)).toEqual(["Example"]);
+    expect(endFrom("2026-03-06T02:00:00.000Z", "P0Y0M1DT0H30M0S")).toBe("2026-03-07T02:30:00.000Z");
+    expect(endFrom("2026-03-06T02:00:00.000Z", null)).toBeNull();
   });
   test("an online event has no venue", () => {
     expect(eventOf(entry({ location_type: "online" })).venue).toBeNull();
